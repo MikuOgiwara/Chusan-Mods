@@ -7,6 +7,10 @@ Tested on SDHD 2.50 and 2.47. Other versions may work: nothing is tied to a
 version, and a mod that does not recognise the game leaves it alone and says
 so in `bin\mods\latest.log`.
 
+This mod loader is the result of several months of hard work and reverse engineering of CHUNITHM!
+
+The mod loader can run alongside the game and will support future versions of CHUNITHM (as long as SEGA doesn't change everything, lol).
+
 ## IF YOU DON'T KNOW HOW TO READ ASK A AI.
 
 ## What is in this repository
@@ -20,20 +24,20 @@ so in `bin\mods\latest.log`.
 
 ## The mods
 
-One page per mod in [`mods\Documentation`](mods/Documentation/README.md).
+One page per mod in [`Documentation`](Documentation/README.md).
 
 | mod | what it does |
 |---|---|
-| [**patcher**](mods/Documentation/patcher.md) | game tweaks (timers, audio, display checks, free play text...), all off until you turn them on |
-| [**quick_retry**](mods/Documentation/quick_retry.md) | restart a track, end it, or go back to song select, with keys or the card |
-| [**freedom_mod**](mods/Documentation/freedom_mod.md) | 99 tracks per credit, leave from song select, dans and online battle anytime |
-| [**score_upload**](mods/Documentation/score_upload.md) | each track sent to the server right after it ends |
-| [**timesave_mod**](mods/Documentation/timesave_mod.md) | skips the screens that only make you wait |
-| [**fastboot_mod**](mods/Documentation/fastboot_mod.md) | the game starts in about 28 seconds instead of 76 |
-| [**leveldecimal_mod**](mods/Documentation/leveldecimal_mod.md) | a second LEVEL category for one chart constant (`LEVEL 14.5`) |
-| [**betterrandom_mod**](mods/Documentation/betterrandom_mod.md) | a RANDOM tile at the end of every category, drawing in that category only |
-| [**autoretry_mod**](mods/Documentation/autoretry_mod.md) | a track ended by a skill restarts by itself instead of failing |
-| [**resulthold_mod**](mods/Documentation/resulthold_mod.md) | the score screen stays longer, to take a picture |
+| [**patcher**](Documentation/patcher.md) | game tweaks (timers, audio, display checks, free play text...), all off until you turn them on |
+| [**quick_retry**](Documentation/quick_retry.md) | restart a track, end it, or go back to song select, with keys or the card |
+| [**freedom_mod**](Documentation/freedom_mod.md) | 99 tracks per credit, leave from song select, dans and online battle anytime |
+| [**score_upload**](Documentation/score_upload.md) | each track sent to the server right after it ends |
+| [**timesave_mod**](Documentation/timesave_mod.md) | skips the screens that only make you wait |
+| [**fastboot_mod**](Documentation/fastboot_mod.md) | the game starts in about 28 seconds instead of 76 |
+| [**leveldecimal_mod**](Documentation/leveldecimal_mod.md) | a second LEVEL category for one chart constant (`LEVEL 14.5`) |
+| [**betterrandom_mod**](Documentation/betterrandom_mod.md) | a RANDOM tile at the end of every category, drawing in that category only |
+| [**autoretry_mod**](Documentation/autoretry_mod.md) | a track ended by a skill restarts by itself instead of failing |
+| [**resulthold_mod**](Documentation/resulthold_mod.md) | the score screen stays longer, to take a picture |
 | [**screenfit_mod**](screenfit/README.md) | lanes as wide as the keys on a screen smaller than 32" |
 
 ## Install
