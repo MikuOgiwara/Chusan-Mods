@@ -88,8 +88,8 @@ Close the game, open `bin\mods\modLoaderConfig.ini` with Notepad, find
 | `debug` | 0 | leave at 0. `1` writes a lot of lines in the log and makes the game stutter: for bug reports only |
 
 The keys are Windows virtual-key codes (search that name for the full list).
-F7 (118) is already used by freedom_mod and F9 (120) by score_upload: pick
-other keys.
+F7 (118) is used by freedom_mod (its `end_key`) and F9 (120) by score_upload:
+pick other keys.
 
 ### Changing the shortcuts
 

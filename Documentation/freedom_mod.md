@@ -14,7 +14,7 @@ Freedom mode: one credit is always 99 tracks, and you decide when to stop.
 At song select (after at least one track), do one of these:
 
 - **present your card**, or
-- press **F7**.
+- press **F7** (or the key you set with `end_key`, see below).
 
 Nothing to install or set up: it works as soon as the DLL is in `bin\mods`.
 
@@ -27,6 +27,11 @@ Close the game, open `bin\mods\modLoaderConfig.ini` with Notepad, find
 |---|---|---|
 | `dan` | 1 | `1` = dans at any point of the credit, then back to song select. `0` = as the game does |
 | `battle` | 1 | `1` = online battle at any point of the credit, then back to song select. `0` = as the game does |
+| `end_key` | 118 | key that ends the credit at song select. `118` is F7, `0` = no key (card only) |
+
+The key is a Windows virtual-key code, a number (search that name for the full
+list; F8 is 119, F10 is 121). Do not pick a key another mod already uses:
+F4, F5, F6 (quick_retry) or F9 (score_upload).
 
 ## Good to know
 
