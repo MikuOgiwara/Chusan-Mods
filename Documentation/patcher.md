@@ -22,7 +22,7 @@ which ones to turn on.
 | head-to-head (2 cabinets) | `head_to_head_patch` |
 | to start on a screen that is not 1080p | `bypass_1080p_check` |
 | to start on a screen that is not 120 Hz | `bypass_120hz_check` |
-| to skip the AppUser check (known game versions only) | `bypass_appuser_check` |
+| to skip the AppUser check (2.47, 2.50, 2.55). **Needed on 2.55**: without it the game closes when a play starts | `bypass_appuser_check` |
 | FREE PLAY always shown | `force_free_play_text` |
 | to skip the map select intro | `skip_map_animation` |
 

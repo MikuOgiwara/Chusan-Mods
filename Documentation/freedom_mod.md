@@ -28,6 +28,7 @@ Close the game, open `bin\mods\modLoaderConfig.ini` with Notepad, find
 | `dan` | 1 | `1` = dans at any point of the credit, then back to song select. `0` = as the game does |
 | `battle` | 1 | `1` = online battle at any point of the credit, then back to song select. `0` = as the game does |
 | `end_key` | 118 | key that ends the credit at song select. `118` is F7, `0` = no key (card only) |
+| `track_digit_gap` | 4 | from track 10 on, space added between the two digits of the track number (the game's label was made for tracks 1 to 4, so its digits touch). `0` = as the game does |
 
 The key is a Windows virtual-key code, a number (search that name for the full
 list; F8 is 119, F10 is 121). Do not pick a key another mod already uses:

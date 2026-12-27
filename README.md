@@ -1,9 +1,20 @@
-# SDHD Mod Loader
+# SDHD Mods
 
-A mod loader for SDHD (`chusanApp.exe`) with ready-to-use mods: faster start,
-quick retry, 99 tracks per credit, a RANDOM tile in every category, and more.
+Ready-to-use mods for SDHD (`chusanApp.exe`), with their source code: faster
+start, quick retry, 99 tracks per credit, a RANDOM tile in every category, and
+more.
 
-Tested on SDHD 2.50 and 2.47. Other versions may work: nothing is tied to a
+**Just want to play?** Download the pack in
+[Releases](https://github.com/MikuOgiwara/Chusan-Mods/releases): the loader, every mod and a
+ready-made settings file. Then follow [Install](#install).
+
+| repository | |
+|---|---|
+| **Chusan-Mods** (here) | the mods, their documentation, the pack |
+| [Chusan-Mod-Loader](https://github.com/MikuOgiwara/Chusan-Mod-Loader) | the loader, `mod_loader.dll` |
+| [Chusan-SDK](https://github.com/MikuOgiwara/Chusan-SDK) | write your own mods |
+
+Tested on SDHD 2.55. Also made for 2.50 and 2.47. Other versions may work: nothing is tied to a
 version, and a mod that does not recognise the game leaves it alone and says
 so in `bin\mods\latest.log`.
 
@@ -13,12 +24,12 @@ The mod loader can run alongside the game and will support future versions of CH
 
 ## IF YOU DON'T KNOW HOW TO READ ASK A AI.
 
-## What is in this repository
+## What is in the pack
 
 | path | |
 |---|---|
 | `mod_loader.dll` | the loader |
-| `mods\` | the mods, their settings file `modLoaderConfig.ini`, and `Documentation\` |
+| `mods\` | the mods, their settings file `modLoaderConfig.ini`, and their documentation |
 | `screenfit\` | one more mod, with its own README (it needs your screen size first) |
 | `VERSION.txt` | build date and checksum of every file |
 
@@ -34,11 +45,14 @@ One page per mod in [`Documentation`](Documentation/README.md).
 | [**score_upload**](Documentation/score_upload.md) | each track sent to the server right after it ends |
 | [**timesave_mod**](Documentation/timesave_mod.md) | skips the screens that only make you wait |
 | [**fastboot_mod**](Documentation/fastboot_mod.md) | the game starts in about 28 seconds instead of 76 |
-| [**leveldecimal_mod**](Documentation/leveldecimal_mod.md) | a second LEVEL category for one chart constant (`LEVEL 14.5`) |
+| [**leveldecimal_mod**](Documentation/leveldecimal_mod.md) | a second LEVEL category for one chart constant (`LEVEL 13.1`) |
 | [**betterrandom_mod**](Documentation/betterrandom_mod.md) | a RANDOM tile at the end of every category, drawing in that category only |
 | [**autoretry_mod**](Documentation/autoretry_mod.md) | a track ended by a skill restarts by itself instead of failing |
 | [**resulthold_mod**](Documentation/resulthold_mod.md) | the score screen stays longer, to take a picture |
-| [**screenfit_mod**](screenfit/README.md) | lanes as wide as the keys on a screen smaller than 32" |
+| [**score_countdown**](Documentation/score_countdown.md) | the SCORE at the top of the play screen starts at the maximum and goes down with every point lost |
+| [**prefetch_mod**](Documentation/prefetch_mod.md) | faster start: the game files are read ahead of the game |
+| [**headphone_audio**](Documentation/headphone_audio.md) | clean sound on headphones and PC speakers: no more cabinet bass boost |
+| [**screenfit_mod**](Documentation/screenfit_mod.md) | lanes as wide as the keys on a screen smaller than 32" |
 
 ## Install
 
@@ -61,7 +75,9 @@ You need a working SDHD setup started with segatools (`start.bat` /
 
 5. Start the game. The first start is a few seconds slower.
 
-To leave a mod out, do not copy its DLL (or delete it from `bin\mods\`).
+To leave a mod out, do not copy its DLL (or delete it from `bin\mods\`),
+or turn it off in `modLoaderConfig.ini` without deleting it: add a `[mods]`
+section with the line `<file>.dll=0`, for example `prefetch_mod.dll=0`.
 To remove everything, delete `-k mod_loader.dll` from `start.bat`.
 
 ## Settings
@@ -78,6 +94,13 @@ To change one:
 Every setting is explained in the page of its mod. `0` means off, `1` means
 on.
 
+## SDHD 2.55: the game closes when you start a play
+
+The game needs the AppUser patch. It is already on in this pack
+(`bypass_appuser_check=1` under `[patcher]`). **If you keep your own
+`modLoaderConfig.ini`, set it to `1` yourself**, or the game closes by itself
+right after the attract screen, with no error message.
+
 ## After a game update
 
 A new `chusanApp.exe` is picked up automatically. If a mod stops working
@@ -91,13 +114,40 @@ find.
    (the first one is recreated at each start):
    - `latest.log`
    - `modLoaderConfig.ini`
-3. Open an issue on this page and attach both files.
+
+   If the game crashed there is also a `crash-<date>.dmp`: keep it, but do not
+   post it in public, it is a piece of the game's memory and can contain
+   account data.
+3. Open an issue on this page and attach the log and the settings file.
 
 Never send `score_upload_request_dump_*.json` files: they contain your
 account key (they only exist if you turned `request_dump` on).
 
 Some controllers do not have a proper cell indicator (Tasoller+ needs more
 documentation, thx @qyuang).
+
+## Build from source
+
+You need Visual Studio 2022 with "Desktop development with C++". The game is
+32-bit, so `-A Win32` is required.
+
+```
+git clone --recursive https://github.com/MikuOgiwara/Chusan-Mods.git
+cd Chusan-Mods
+cmake -B build -A Win32
+cmake --build build --config Release
+```
+
+`--recursive` also downloads the SDK, in `sdk\`. GitHub's "Download ZIP" does
+not contain it. If you already cloned without it, run
+`git submodule update --init`.
+
+The DLLs are in `build\mods\<mod>\Release\`. To build only one mod, run the
+same two `cmake` commands in its folder. Each mod in [`mods`](mods) has a
+README that explains how it works, except prefetch_mod, explained in its page
+of the documentation.
+
+The mods need a loader at least as recent as the one of the latest pack.
 
 ## Disclaimer
 
